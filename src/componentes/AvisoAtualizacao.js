@@ -37,7 +37,7 @@ export default function AvisoAtualizacao() {
   const [falhou, setFalhou] = useState(false);
   if (!nova || nova.versao === adiada) return null;
 
-  const peloApp = Platform.OS === "android" && !falhou && /.apk$/i.test(nova.url);
+  const peloApp = Platform.OS === "android" && !falhou && /\.apk$/i.test(nova.url);
   const baixando = progresso !== null;
 
   async function atualizar() {
