@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Fatura",
+    "slug": "fatura",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#f8f9ff",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jooemanoel.fatura"
+    },
+    "android": {
+      "package": "com.jooemanoel.fatura",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#3a5ba9",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#3a5ba9",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#1b1f2a"
+          }
+        }
+      ],
+      "expo-sqlite",
+      ["./plugins/cmake-recente", { "versao": "3.31.6" }]
+    ]
+  }
+}
