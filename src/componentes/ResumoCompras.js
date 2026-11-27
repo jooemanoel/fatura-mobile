@@ -9,6 +9,9 @@ import Campo from "./Campo";
 import DialogoCompra from "./DialogoCompra";
 import Icone from "./Icone";
 
+const MINIMO_BLOCO = 140;
+const VAO = 8; // o gap de e.blocos
+
 const soma = (lista) => lista.reduce((s, c) => s + c.valor, 0);
 
 export default function ResumoCompras({ compras, mostrarCartao = false, aoVerLojas }) {
@@ -19,6 +22,12 @@ export default function ResumoCompras({ compras, mostrarCartao = false, aoVerLoj
   const [abertaId, setAbertaId] = useState(null);
 
   const total = soma(compras);
+
+  // Como o grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) do web: quantas
+  // colunas de 140 cabem (com 8 entre elas), todas da mesma largura.
+  const [larguraBlocos, setLarguraBlocos] = useState(0);
+  const colunas = Math.max(1, Math.floor((larguraBlocos + VAO) / (MINIMO_BLOCO + VAO)));
+  const larguraBloco = larguraBlocos ? Math.floor(((larguraBlocos - VAO * (colunas - 1)) / colunas) * 10) / 10 : null;
 
   const blocos = useMemo(() => {
     const porGrupo = new Map();
@@ -58,9 +67,10 @@ export default function ResumoCompras({ compras, mostrarCartao = false, aoVerLoj
 
   return (
     <View>
-      <View style={e.blocos}>
+      <View style={e.blocos} onLayout={(ev) => setLarguraBlocos(ev.nativeEvent.layout.width)}>
         <Bloco
-          nome={`TOTAL · ${compras.length}`}
+          total
+          nome={`Total · ${compras.length}`}
           valor={total}
           escolhido={filtro === null}
           aoTocar={() => setFiltro(null)}
@@ -72,6 +82,7 @@ export default function ResumoCompras({ compras, mostrarCartao = false, aoVerLoj
             nome={`${b.nome} · ${b.quantidade}`}
             valor={b.valor}
             proporcao={b.proporcao}
+            largura={larguraBloco}
             alerta={b.id === "sem-loja"}
             escolhido={filtro === b.id}
             aoTocar={() => setFiltro(filtro === b.id ? null : b.id)}
@@ -135,27 +146,29 @@ export default function ResumoCompras({ compras, mostrarCartao = false, aoVerLoj
   );
 }
 
-function Bloco({ icone, nome, valor, proporcao, alerta, escolhido, aoTocar }) {
+function Bloco({ icone, nome, valor, proporcao, alerta, escolhido, total, largura, aoTocar }) {
   const { cores, e } = useEstilos();
+  const corTexto = escolhido && e.blocoTextoEscolhido;
   return (
     <Pressable
       onPress={aoTocar}
       accessibilityRole="button"
       accessibilityState={{ selected: escolhido }}
-      style={({ pressed }) => [e.bloco, escolhido && e.blocoEscolhido, alerta && !escolhido && { borderColor: cores.alerta }, pressed && e.pressionado]}
+      style={({ pressed }) => [
+        e.bloco,
+        total ? e.blocoTotal : largura && { width: largura },
+        escolhido && e.blocoEscolhido,
+        pressed && e.pressionado,
+      ]}
     >
-      {icone && <Icone nome={icone} cor={alerta ? cores.alerta : cores.destaque} tamanho={20} />}
-      <Text style={e.blocoValor} numberOfLines={1}>
+      {icone && <Icone nome={icone} cor={escolhido ? cores.sobreRealce : alerta ? cores.alerta : cores.destaque} />}
+      <Text style={[e.blocoValor, total && e.blocoValorTotal, corTexto]} numberOfLines={1}>
         {dinheiro(valor)}
       </Text>
-      <Text style={e.blocoNome} numberOfLines={1}>
+      <Text style={[e.blocoNome, corTexto]} numberOfLines={1}>
         {nome}
       </Text>
-      {proporcao != null && (
-        <View style={e.blocoTrilho}>
-          <View style={[e.blocoBarra, { width: `${Math.round(proporcao * 100)}%` }, alerta && { backgroundColor: cores.alerta }]} />
-        </View>
-      )}
+      {proporcao != null && <View style={[e.blocoBarra, { width: `${proporcao * 100}%` }]} />}
     </Pressable>
   );
 }

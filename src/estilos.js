@@ -55,6 +55,19 @@ export const ALTURA_BARRA = 56;
 export const LARGURA = 640;
 const RAIO = 16;
 
+// Roboto embutida no app (plugin expo-font no app.json, pesos 400/500/600/700): é a fonte
+// que o Chrome usa para o system-ui da versão web. Sem ela, o texto sai na fonte do
+// fabricante (Samsung, Xiaomi...), um pouco diferente da versão web.
+export const FONTE = "Roboto";
+
+/** Põe a FONTE em todo estilo de texto (os que têm fontSize ou fontWeight). */
+function comFonte(estilos) {
+  for (const estilo of Object.values(estilos)) {
+    if (estilo.fontSize != null || estilo.fontWeight != null) estilo.fontFamily ??= FONTE;
+  }
+  return estilos;
+}
+
 /** Devolve { cores, e } com os estilos do tema atual. */
 export function useEstilos() {
   const tema = useColorScheme() === "dark" ? "escuro" : "claro";
@@ -103,7 +116,7 @@ function criarEstilos(c) {
     textTransform: "uppercase",
   };
 
-  return StyleSheet.create({
+  return StyleSheet.create(comFonte({
     // ---------- Estrutura ----------
     app: { flex: 1, backgroundColor: c.fundo },
     tela: { flex: 1 },
@@ -234,22 +247,29 @@ function criarEstilos(c) {
     // ---------- Início e resumo ----------
     navegacaoMes: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12 },
     mes: { color: c.texto, fontSize: 20, fontWeight: "600", textAlign: "center", flex: 1 },
-    blocos: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 8 },
+    // Como o .blocos do web: grade de colunas com no mínimo 140 de largura (as larguras
+    // são calculadas em ResumoCompras), e o total numa linha inteira.
+    blocos: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 20 },
     bloco: {
-      flexGrow: 1,
-      flexBasis: "45%",
+      minHeight: 92,
       gap: 2,
-      padding: 12,
+      paddingTop: 12,
+      paddingHorizontal: 14,
+      paddingBottom: 14,
+      overflow: "hidden",
       borderWidth: 1,
       borderColor: c.borda,
-      borderRadius: 12,
+      borderRadius: RAIO,
       backgroundColor: c.superficie,
     },
-    blocoEscolhido: { borderColor: c.destaque, borderWidth: 2, padding: 11, backgroundColor: c.realce },
-    blocoValor: { color: c.texto, fontSize: 17, fontWeight: "700", fontVariant: ["tabular-nums"] },
-    blocoNome: { color: c.textoSuave, fontSize: 12, fontWeight: "600", letterSpacing: 0.3 },
-    blocoTrilho: { height: 4, marginTop: 6, borderRadius: 2, backgroundColor: c.superficie2, overflow: "hidden" },
-    blocoBarra: { height: 4, borderRadius: 2, backgroundColor: c.destaque },
+    blocoTotal: { width: "100%", minHeight: 72, justifyContent: "center" },
+    blocoEscolhido: { borderColor: c.destaque, backgroundColor: c.realce },
+    blocoValor: { marginTop: "auto", color: c.texto, fontSize: 18, fontWeight: "700", fontVariant: ["tabular-nums"] },
+    blocoValorTotal: { marginTop: 0, fontSize: 26 },
+    blocoNome: { color: c.texto, opacity: 0.8, fontSize: 12, fontWeight: "600", letterSpacing: 0.5 },
+    blocoTextoEscolhido: { color: c.sobreRealce },
+    // Proporção do gasto da categoria no total do período, rente à borda de baixo.
+    blocoBarra: { position: "absolute", left: 0, bottom: 0, height: 4, backgroundColor: c.destaque, opacity: 0.6 },
     busca: { marginBottom: 12, justifyContent: "center" },
     campoBusca: { paddingLeft: 48 },
     iconeBusca: { position: "absolute", left: 14 },
@@ -349,5 +369,5 @@ function criarEstilos(c) {
     avisoCaixaErro: { backgroundColor: "#93000a" },
     avisoTexto: { color: "#eef0fa", fontSize: 15, lineHeight: 21 },
     avisoTextoErro: { color: "#ffdad6" },
-  });
+  }));
 }

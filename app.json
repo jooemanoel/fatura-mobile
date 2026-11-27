@@ -2,7 +2,7 @@
   "expo": {
     "name": "Fatura",
     "slug": "fatura",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -13,7 +13,7 @@
     },
     "android": {
       "package": "com.jooemanoel.fatura",
-      "versionCode": 1,
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#3a5ba9",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -38,7 +38,42 @@
         }
       ],
       "expo-sqlite",
-      ["./plugins/cmake-recente", { "versao": "3.31.6" }]
+      [
+        "./plugins/cmake-recente",
+        {
+          "versao": "3.31.6"
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Roboto",
+                "fontDefinitions": [
+                  {
+                    "path": "./node_modules/@expo-google-fonts/roboto/400Regular/Roboto_400Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/roboto/500Medium/Roboto_500Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/roboto/600SemiBold/Roboto_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/roboto/700Bold/Roboto_700Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
     ]
   }
 }

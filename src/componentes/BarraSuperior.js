@@ -2,7 +2,7 @@
 // (início, faturas, importar, lojas com o número de compras sem loja, sair) e o chip "Offline".
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useEstilos, ALTURA_BARRA, LARGURA } from "../estilos";
+import { useEstilos, ALTURA_BARRA, FONTE, LARGURA } from "../estilos";
 import { useDados } from "../estado/dados";
 import { useOcupado } from "../servicos/api";
 import BotaoIcone from "./BotaoIcone";
@@ -108,6 +108,7 @@ const estilos = StyleSheet.create({
   titulo: {
     flex: 1,
     minWidth: 0,
+    fontFamily: FONTE,
     fontSize: 19,
     fontWeight: "600",
     letterSpacing: 0.3,
