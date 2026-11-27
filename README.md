@@ -71,7 +71,10 @@ copiado de lá; só o gerador de ids mudou, porque o Hermes nem sempre tem `cryp
 
 Ao abrir e ao voltar para o app (no máximo uma vez por hora), o app consulta a release
 marcada como *Latest* neste repositório. Se a versão dela for maior que a do `app.json`,
-aparece um cartão com o botão para baixar o APK. Por isso, ao lançar uma versão, a tag da
+aparece um cartão com o botão **Atualizar agora**: o app baixa o APK sozinho (sem passar pelo
+navegador, cujo download às vezes trava em 100%) e abre o instalador do Android. Na primeira vez,
+o Android pede para permitir que o Fatura instale apps (permissão `REQUEST_INSTALL_PACKAGES`).
+Se o download falhar, o botão passa a abrir o APK no navegador. Por isso, ao lançar uma versão, a tag da
 release deve ser `vX.Y.Z` igual ao `version` do `app.json`, com o `.apk` anexado (aumente
 também o `android.versionCode`).
 
