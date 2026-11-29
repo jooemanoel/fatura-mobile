@@ -1,6 +1,6 @@
 {
   "name": "fatura-mobile",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "main": "index.js",
   "private": true,
   "description": "Gastos do cartão de crédito por categoria a partir das faturas OFX do Banco do Brasil, em React Native (Expo), para Android",

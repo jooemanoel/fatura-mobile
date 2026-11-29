@@ -1,4 +1,5 @@
-// Entrar ou criar conta. A senha vai para a API por HTTPS e só ela confere o hash;
+// Entrar ou criar conta (conta única: a mesma do Questões, do Listas e do Fatura). A senha vai
+// para a contas-api por HTTPS e só ela confere o hash;
 // o aparelho recebe de volta apenas o token.
 import { useRef, useState } from "react";
 import { Text, View } from "react-native";
@@ -139,6 +140,7 @@ export default function TelaLogin() {
         <Text style={[e.textoSuave, { flex: 1 }]}>
           Acompanhe os <Text style={e.negrito}>gastos do cartão de crédito</Text> por categoria, a partir das
           faturas OFX do Banco do Brasil. Importe a fatura aberta quantas vezes quiser: só as compras novas entram.
+          A conta é a mesma do Questões e do Listas.
         </Text>
       </View>
     </Pagina>
